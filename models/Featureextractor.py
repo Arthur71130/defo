@@ -24,7 +24,7 @@ class DinoFeaturizer(nn.Module):
             in_chans = self.args.input_nc,
             num_classes=0)
         
-        if not self.args.freeze_featureextractor:
+        if self.args.freeze_featureextractor:
             for p in self.model.parameters():
                 p.requires_grad = False
         
@@ -170,4 +170,3 @@ class VnetFeaturizer(nn.Module):
         features.append(x2)
         features.append(x_last)
         return features
-
